@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Dashboard • MediCare 360{% endblock %}{% block heading %}Dashboard overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">MONDAY • CARE OPERATIONS</span><h1>Good care starts with <span>good coordination.</span></h1><p>Here’s the medication activity for your facility today.</p></div><div class="date-chip">◷ &nbsp; {{ today }}</div></div>
+<div class="stats-grid">
+{% for key,label,icon,cls in [('residents','Total residents','♙','blue'),('medicines','Medicine catalogue','✚','mint'),('scheduled',"Today's scheduled",'◷','violet'),('given','Administered','✓','green'),('pending','Pending doses','◌','amber'),('missed','Missed doses','!','coral'),('low_stock','Low-stock items','▣','orange'),('expiring','Expiring soon','⌛','pink')] %}
+<div class="stat-card {{ cls }}"><div class="stat-icon">{{ icon }}</div><div class="stat-label">{{ label }}</div><div class="stat-value">{{ stats[key] }}</div></div>
+{% endfor %}
+</div>
+<div class="section-heading"><div><span class="eyebrow">TODAY AT A GLANCE</span><h3>Medication overview</h3></div><a class="btn btn-outline-primary" href="{{ url_for('schedule') }}">Open schedule →</a></div>
+<div class="dashboard-grid"><div class="panel-card"><div class="panel-head"><div><h5>Today's medication schedule</h5><p>Scheduled and recorded doses</p></div><span class="soft-pill">Live list</span></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>TIME</th><th>RESIDENT</th><th>MEDICATION</th><th>STATUS</th></tr></thead><tbody>
+{% for s in schedule %}<tr><td><b>{{ s.scheduled_time }}</b></td><td>{{ s.full_name }}</td><td>{{ s.medicine }} <small class="d-block text-muted">{{ s.dosage }}</small></td><td><span class="status status-{{ s.status|lower|replace(' ','-') }}">{{ s.status }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty-state">No schedule entries yet. Add an authorized prescription and generate a schedule.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="right-stack"><div class="panel-card alert-panel"><div class="panel-head"><div><h5>Missed medication alerts</h5><p>Needs staff follow-up</p></div><span class="alert-count">{{ alerts|length }}</span></div>
+{% for a in alerts %}<div class="alert-item"><span class="alert-symbol">!</span><div><b>{{ a.medicine }} · {{ a.full_name }}</b><small>{{ a.scheduled_time }} • {{ a.status }}</small></div><a href="{{ url_for('schedule') }}">View</a></div>{% else %}<div class="calm-empty">✓ <b>No missed doses listed</b><small>Keep monitoring the schedule.</small></div>{% endfor %}</div>
+<div class="panel-card"><div class="panel-head"><div><h5>Recent activity</h5><p>Latest system events</p></div></div>
+{% for a in activities %}<div class="activity-row"><span class="activity-dot"></span><div>{{ a.message }}<small>{{ a.created_at }}</small></div></div>{% else %}<div class="empty-state">No activity yet.</div>{% endfor %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Sign in • MediCare 360{% endblock %}{% block pageclass %}page-login{% endblock %}
+{% block authcontent %}
+<div class="login-page"><div class="login-art"><div class="login-brand"><span class="brand-mark">✚</span> MediCare <b>360</b></div><div class="art-copy"><span class="eyebrow">A BETTER STANDARD OF SENIOR CARE</span><h1>Every dose.<br><em>Every moment.</em><br>Every life.</h1><p>A thoughtful medication management workspace for the people who care.</p><div class="art-orbit">✚</div></div><div class="art-footer">Care coordination made clearer.</div></div>
+<div class="login-panel"><div class="login-form-wrap"><div class="mobile-brand">✚ MediCare 360</div><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your workspace</h2><p class="muted">Enter your administrator credentials to continue.</p>
+<form method="post" class="mt-4"><label class="form-label">Username</label><input class="form-control form-control-lg" name="username" required autocomplete="username" placeholder="Enter username"><label class="form-label mt-3">Password</label><input class="form-control form-control-lg" type="password" name="password" required autocomplete="current-password" placeholder="Enter password"><button class="btn btn-primary btn-lg w-100 mt-4">Sign in securely <span>→</span></button></form>
+<div class="demo-note"><b>Demo access</b><br>Username: admin &nbsp; • &nbsp; Password: ChangeMe123!</div><div class="tiny-muted mt-4">Protected workspace • Local demonstration build</div></div></div></div>
+{% endblock %}

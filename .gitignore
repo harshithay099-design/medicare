@@ -1,0 +1,42 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local SQLite databases (auto-generated on startup by init_db)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Environment variables, secrets, and private config
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+config.local.*
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & build artifacts
+*.log
+dist/
+build/
+instance/
