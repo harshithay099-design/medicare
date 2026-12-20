@@ -580,6 +580,8 @@ def delete_record(entity,item_id):
     return redirect(request.referrer or url_for("dashboard"))
 
 
+# Initialize database when the application starts on Render
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
